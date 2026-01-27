@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet" />
+
+  <title>Do you love me?</title>
+
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: grid;
+      justify-content: center;
+      align-items: center;
+      background-color: #ffe6e9;
+      font-family: "Quicksand", sans-serif;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      transition: 0.2s;
+    }
+
+    .question-container {
+      top: 40%;
+    }
+
+    video {
+      width: 220px;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto 2rem auto;
+      pointer-events: none;
+    }
+
+    .question {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .button-container {
+      position: relative;
+      width: 260px;
+      height: 100px;
+      margin: auto;
+    }
+
+    .btn {
+      position: absolute;
+      border: none;
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #ff6b81;
+      color: white;
+      box-shadow: 0px 4px 15px rgba(255, 107, 129, 0.5);
+    }
+
+    .yes-btn {
+      right: 54%;
+      top: 40px;
+    }
+
+    .no-btn {
+      left: 54%;
+      top: 40px;
+    }
+
+    .result-container {
+      display: none;
+      top: 40%;
+      text-align: center;
+    }
+
+    .loader {
+      display: none;
+    }
+
+    .heart {
+      width: 60px;
+      height: 60px;
+      background: red;
+      position: relative;
+      transform: rotate(-45deg);
+      animation: beat 1s infinite;
+      margin: auto;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      width: 60px;
+      height: 60px;
+      background: red;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .heart::before {
+      top: -30px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 30px;
+      top: 0;
+    }
+
+    @keyframes beat {
+      0% { transform: scale(1) rotate(-45deg); }
+      50% { transform: scale(1.2) rotate(-45deg); }
+      100% { transform: scale(1) rotate(-45deg); }
+    }
+
+    .credit {
+      position: fixed;
+      bottom: 12px;
+      right: 16px;
+      font-size: 12px;
+      color: #ff4d6d;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Question -->
+  <div class="question-container container">
+    <video src="Reply me love.mp4" autoplay muted loop></video>
+    <h2 class="question">Do you love me?</h2>
+
+    <div class="button-container">
+      <button class="btn yes-btn js-yes-btn">Yes</button>
+      <button class="btn no-btn js-no-btn">No</button>
+    </div>
+  </div>
+
+  <!-- Loader -->
+  <div class="loader container cssload-main">
+    <div class="heart"></div>
+  </div>
+
+  <!-- Result -->
+  <div class="result-container container">
+    <video src="Love me.mp4" autoplay loop></video>
+    <h2>I knew it 😍!</h2>
+  </div>
+
+  <div class="credit">Created by Shahi Imran 💖</div>
+
+  <script>
+    const questionContainer = document.querySelector(".question-container");
+    const resultContainer = document.querySelector(".result-container");
+    const loader = document.querySelector(".loader");
+    const yesBtn = document.querySelector(".js-yes-btn");
+    const noBtn = document.querySelector(".js-no-btn");
+
+    // 🔴 EXACT AGER MOTO LOGIC
+    function moveNo() {
+      const newX = Math.floor(Math.random() * questionContainer.offsetWidth);
+      const newY = Math.floor(Math.random() * questionContainer.offsetWidth);
+
+      noBtn.style.left = newX + "px";
+      noBtn.style.top = newY + "px";
+    }
+
+    // Desktop + Mobile (ager moto feel)
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("touchstart", moveNo);
+
+    yesBtn.addEventListener("click", () => {
+      questionContainer.style.display = "none";
+      loader.style.display = "block";
+
+      setTimeout(() => {
+        loader.style.display = "none";
+        resultContainer.style.display = "block";
+      }, 3000);
+    });
+  </script>
+
+</body>
+  </html>
